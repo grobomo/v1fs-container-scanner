@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+.env.example
+scan/
+__pycache__/
+*.pyc
+.venv/
+README.md

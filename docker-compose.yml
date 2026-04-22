@@ -1,0 +1,16 @@
+services:
+  v1fs-scanner:
+    build: .
+    image: v1fs-scanner:latest
+    container_name: v1fs-scanner
+    env_file:
+      - .env
+    environment:
+      V1_API_KEY: ${V1_API_KEY}
+      V1_REGION: ${V1_REGION}
+    volumes:
+      - ./scan:/scan:ro
+    # Override `command` at runtime, e.g.:
+    #   docker compose run --rm v1fs-scanner /scan/suspicious.bin
+    # With no argument, the scanner generates and scans an EICAR test file.
+    restart: "no"
